@@ -36,10 +36,6 @@ jobs:
       - run: npm run test:e2e
         env:
           GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
-      - name: Support direct gallery links
-        run: |
-          mkdir -p dist/galeria
-          cp dist/index.html dist/galeria/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

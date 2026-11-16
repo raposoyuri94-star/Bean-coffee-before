@@ -1,0 +1,6 @@
+# Optional presentation exports and review artifacts.
+/presentations/*/Bean-Maputo-Apresentacao.html
+/presentations/*/previews/
+/presentations/*/validation-report.json
+/presentations/*/capture-report.json
+/presentations/*/preview-contact-sheet.jpg

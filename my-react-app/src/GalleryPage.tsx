@@ -69,16 +69,21 @@ export default function GalleryPage() {
   const [enlarged, setEnlarged] = useState(false)
   const [navigationOpen, setNavigationOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
+  const photoTrigger = useRef<HTMLButtonElement | null>(null)
   useInitialHashScroll()
 
   useEffect(() => {
     const previousTitle = document.title
     const previousLanguage = document.documentElement.lang
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    const previousDescription = description?.content
     document.title = 'Galeria | Bean Maputo'
     document.documentElement.lang = 'pt-MZ'
+    if (description) description.content = 'Conheça o universo Bean Maputo: fotografias do café, das bebidas, do espaço e da nossa equipa.'
     return () => {
       document.title = previousTitle
       document.documentElement.lang = previousLanguage
+      if (description && previousDescription !== undefined) description.content = previousDescription
     }
   }, [])
 
@@ -88,10 +93,13 @@ export default function GalleryPage() {
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = previousOverflow
+      // A touch on Safari may open the dialog without focusing the photo button.
+      if (photoTrigger.current?.isConnected) photoTrigger.current.focus({ preventScroll: true })
     }
   }, [enlarged])
 
-  const enlarge = (index: number) => {
+  const enlarge = (index: number, trigger: HTMLButtonElement) => {
+    photoTrigger.current = trigger
     setSelected(index)
     dialog.current?.showModal()
     setEnlarged(true)
@@ -125,7 +133,7 @@ export default function GalleryPage() {
               <button
                 className="gallery-photo"
                 type="button"
-                onClick={() => enlarge(index)}
+                onClick={(event) => enlarge(index, event.currentTarget)}
                 aria-label={`Ampliar fotografia: ${photo.title}`}
               >
                 <img
@@ -173,7 +181,7 @@ export default function GalleryPage() {
           <button className="gallery-close" type="button" onClick={close} autoFocus>
             Fechar ×
           </button>
-          <img src={photos[selected].src} alt={photos[selected].alt} />
+          <img src={photos[selected].src} alt={photos[selected].alt} width={photos[selected].width} height={photos[selected].height} />
           <p>{photos[selected].title}</p>
           <div className="gallery-dialog-controls">
             <button type="button" onClick={() => setSelected((selected + photos.length - 1) % photos.length)}>

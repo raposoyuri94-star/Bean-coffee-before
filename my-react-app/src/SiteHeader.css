@@ -128,7 +128,7 @@
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .header {
     height: 74px;
   }
@@ -198,5 +198,16 @@
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .header {
+    padding-inline: 16px;
+  }
+  .header .brand {
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
   }
 }

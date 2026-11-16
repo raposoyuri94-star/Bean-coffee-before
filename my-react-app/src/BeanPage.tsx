@@ -42,7 +42,7 @@ export default function BeanPage() {
             width={1536}
             height={1024}
             src={import.meta.env.BASE_URL + 'bean-hero-clean.webp'}
-            alt="Bean Maputo takeaway coffee and bag"
+            alt="Copo de café e saco de takeaway Bean Maputo"
             fetchPriority="high"
           />
           <div className="hero-shade" />
@@ -75,13 +75,13 @@ export default function BeanPage() {
             <span>MAPUTO, MOÇAMBIQUE</span>
             <span>822 AV. JULIUS NYERERE</span>
           </div>
-          <a className="scroll-cue" href="#story" aria-label="Scroll to our story">
+          <a className="scroll-cue" href="#story" aria-label="Descobrir a nossa história">
             ↓
           </a>
         </section>
         <section className="manifesto" id="story">
           <p className="section-tag">Nossa filosofia</p>
-          <p className="manifesto-text">O café deve ser como um abraço quentinho em uma xícara.</p>
+          <h2 className="manifesto-text">O café deve ser como um abraço quentinho em uma xícara.</h2>
           <div className="principles">
             <article>
               <strong>01</strong>

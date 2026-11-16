@@ -3,7 +3,19 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'static-gallery-entry',
+      apply: 'build',
+      enforce: 'post',
+      generateBundle(_, bundle) {
+        const home = bundle['index.html']
+        if (!home || home.type !== 'asset') this.error('A página inicial não foi gerada.')
+        this.emitFile({ type: 'asset', fileName: 'galeria/index.html', source: home.source })
+      },
+    },
+  ],
   server: {
     host: '127.0.0.1',
     port: 5174,

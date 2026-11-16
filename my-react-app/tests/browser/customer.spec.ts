@@ -281,6 +281,7 @@ test('page momentum finishes before the menu height changes', async ({ page }) =
 test('keyboard category navigation and resizing preserve the selected slide', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./#menu')
+  await page.evaluate(() => document.fonts.ready)
   const menu = page.locator('.menu-categories')
   await scrollToLastItem(page, 0)
   await menu.focus()

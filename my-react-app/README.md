@@ -93,3 +93,26 @@ num iPhone físico continua a ser útil para gestos nativos do Safari.
 O workflow `.github/workflows/pages.yml` executa estas verificações antes de
 publicar no GitHub Pages, incluindo o caminho base do repositório. A galeria
 também aceita acesso direto a `/galeria/`.
+
+O próprio build gera `dist/galeria/index.html`, por isso o acesso direto à
+galeria também funciona em alojamento estático sem regras de redirecionamento.
+Para publicar num domínio, use a pasta `my-react-app` como raiz do projeto,
+`npm run build` como comando e `dist` como pasta de saída. A configuração do
+Vercel já está em `vercel.json`.
+
+As verificações de navegador incluem cabeçalhos de 320 a 1440 px, navegação por
+teclado, foco dos diálogos, fotografias e pedidos com armazenamento bloqueado.
+Antes da publicação oficial, confirme com o Bean o menu, preços, horário,
+morada e número WhatsApp. Estes conteúdos não são validados pelos testes.
+
+## Dependências e ficheiros gerados
+
+`npm audit` verifica dependências de produção e de desenvolvimento. O override
+de `minimatch` mantém o linter na versão corrigida enquanto a sua dependência
+indireta ainda solicita a versão anterior. O lint e o build verificam esta
+compatibilidade.
+
+`dist/`, `node_modules/` e os resultados do Playwright são gerados e ignorados
+pelo Git. Os originais em `assets/originals/` são ficheiros de edição e devem
+ser preservados. O PDF comercial e as fontes da apresentação ficam fora da
+pasta publicada pelo site.

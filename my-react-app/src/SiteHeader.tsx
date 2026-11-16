@@ -3,7 +3,7 @@ import './SiteHeader.css'
 
 export function Brand() {
   return <span className="brand">
-    <span className="brand-mark"><img src={import.meta.env.BASE_URL + 'Bean Logo.jpg'} alt="" /></span>
+    <span className="brand-mark"><img src={import.meta.env.BASE_URL + 'Bean Logo.jpg'} alt="" width={32} height={32} /></span>
     <span>BEAN <i>MAPUTO</i></span>
   </span>
 }
@@ -73,7 +73,7 @@ export default function SiteHeader({ page = 'home', open, onOpenChange, onStartO
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const mobile = window.matchMedia('(max-width: 760px)')
+    const mobile = window.matchMedia('(max-width: 900px)')
     const handleResize = () => { if (!mobile.matches) onOpenChange(false) }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
