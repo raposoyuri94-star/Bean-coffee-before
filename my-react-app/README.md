@@ -66,6 +66,12 @@ mensagem preenchida; o cliente ainda precisa de a enviar no WhatsApp. Abrir a
 conversa não confirma o pedido. Sem um número válido, o botão continua visível
 mas fica desativado. Não existe número alternativo.
 
+## Reservas de mesas
+
+O botão «Reservar uma mesa» abre `http://localhost:3000/book/bean-b58a5c`
+na mesma aba. A aplicação de reservas precisa de estar em execução na porta 3000
+do dispositivo que abre o site.
+
 ## Verificação e publicação
 
 Instale os navegadores de teste uma vez:

@@ -63,6 +63,9 @@ export default function BeanPage() {
               </em>
             </p>
             <div className="hero-actions">
+              <a id="reserve-table" className="button button-light" href="http://localhost:3000/book/bean-b58a5c">
+                Reservar uma mesa
+              </a>
               <a className="button button-light" href="#menu">
                 Explore o nosso menu<span></span>
               </a>
