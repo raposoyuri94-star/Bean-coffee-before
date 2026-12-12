@@ -68,9 +68,20 @@ mas fica desativado. Não existe número alternativo.
 
 ## Reservas de mesas
 
-O botão «Reservar uma mesa» abre `http://localhost:3000/book/bean-b58a5c`
-na mesma aba. A aplicação de reservas precisa de estar em execução na porta 3000
-do dispositivo que abre o site.
+O botão «Reservar uma mesa» abre o formulário de reservas da aplicação Nexzo numa
+janela por cima do site (com Ctrl/Cmd-clique, ou sem JavaScript, abre a página de
+reservas). As reservas aparecem logo no painel do restaurante.
+
+- `VITE_BOOKING_SLUG` (em `.env`) identifica o Bean na aplicação: `bean-b58a5c`.
+- `VITE_BOOKING_APP_URL` é o endereço da aplicação. Em `npm run dev` vem de
+  `.env.development` (`http://localhost:3000`). No site publicado vem da variável
+  `BOOKING_APP_URL` do repositório (GitHub → Settings → Secrets and variables →
+  Actions → Variables).
+- Sem endereço, o botão não aparece, para o site nunca ligar a um endereço que não
+  funciona. Depois de publicar a aplicação, defina a variável e volte a correr a
+  publicação: o botão aparece sozinho.
+
+As cores e os cantos da janela vêm do painel do restaurante («Ligar ao site»).
 
 ## Verificação e publicação
 

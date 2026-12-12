@@ -51,7 +51,7 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 3vw, 48px);
+  gap: clamp(16px, 2vw, 32px);
   font-size: 13px;
 }
 
@@ -116,7 +116,7 @@
 .nav > a:not(.nav-cta) + a:not(.nav-cta)::before {
   content: '';
   position: absolute;
-  left: calc(clamp(22px, 3vw, 48px) / -2);
+  left: calc(clamp(16px, 2vw, 32px) / -2);
   top: 50%;
   transform: translateY(-50%);
   width: 1px;

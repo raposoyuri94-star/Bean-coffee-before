@@ -60,6 +60,7 @@
 }
 
 .hero-actions {
+  flex-wrap: wrap;
   margin-top: 42px;
   display: flex;
   align-items: center;

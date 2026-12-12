@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { test, expect } from '@playwright/test'
+import { loadEnv } from 'vite'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://maps.google.com/**', (route) => route.fulfill({ body: '' }))
@@ -98,4 +99,18 @@ test('the production build includes a direct gallery entry for static hosting', 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Pequenos momentos.')
   await page.reload()
   await expect(page).toHaveTitle('Galeria | Bean Maputo')
+})
+
+test('the reservation button opens the booking app only when its address is configured', async ({ page }) => {
+  const env = { ...loadEnv('production', process.cwd(), 'VITE_'), ...process.env }
+  const app = (env.VITE_BOOKING_APP_URL ?? '').trim().replace(/\/+$/, '')
+  await page.goto('./')
+  const button = page.locator('#reserve-table')
+  if (!app) {
+    await expect(button).toHaveCount(0)
+    return
+  }
+  await expect(button).toHaveAttribute('href', `${app}/book/${env.VITE_BOOKING_SLUG}`)
+  await expect(button).toHaveAttribute('data-nexzo-booking', `${app}/embed/${env.VITE_BOOKING_SLUG}`)
+  await expect(page.locator(`script[src="${app}/widget.js"]`)).toHaveCount(1)
 })

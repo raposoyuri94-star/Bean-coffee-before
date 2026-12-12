@@ -7,6 +7,7 @@ import { orderCatalog } from './data/menu'
 import { formatMoney } from './order'
 import { useOrderCart } from './useOrderCart'
 import { useInitialHashScroll } from './useInitialHashScroll'
+import { booking, useBookingWidget } from './booking'
 import './BeanPage.css'
 import './Order.css'
 
@@ -18,6 +19,7 @@ export default function BeanPage() {
   const [orderOpen, setOrderOpen] = useState(false)
   const order = useOrderCart(orderCatalog)
   useInitialHashScroll()
+  useBookingWidget()
 
   const browseMenu = () => {
     setOrderOpen(false)
@@ -63,14 +65,13 @@ export default function BeanPage() {
               </em>
             </p>
             <div className="hero-actions">
-              <a id="reserve-table" className="button button-light" href="http://localhost:3000/book/bean-b58a5c">
-                Reservar uma mesa
-              </a>
+              {booking && (
+                <a id="reserve-table" className="button button-light" href={booking.page} data-nexzo-booking={booking.popup}>
+                  Reservar uma mesa
+                </a>
+              )}
               <a className="button button-light" href="#menu">
                 Explore o nosso menu<span></span>
-              </a>
-              <a className="text-link" href="#story">
-                Descobra a nossa história <span></span>
               </a>
             </div>
           </div>

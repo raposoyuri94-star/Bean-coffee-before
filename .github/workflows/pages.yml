@@ -32,6 +32,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
+          VITE_BOOKING_APP_URL: ${{ vars.BOOKING_APP_URL }}
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
         env:
