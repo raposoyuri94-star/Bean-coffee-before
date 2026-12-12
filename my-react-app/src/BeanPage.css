@@ -67,6 +67,16 @@
   gap: 38px;
 }
 
+.button-menu {
+  background: var(--green);
+  color: #fff;
+}
+
+.button-menu:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
 .text-link {
   color: #fff;
   text-decoration: none;

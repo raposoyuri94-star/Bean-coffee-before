@@ -70,7 +70,7 @@ export default function BeanPage() {
                   Reservar uma mesa
                 </a>
               )}
-              <a className="button button-light" href="#menu">
+              <a className="button button-menu" href="#menu">
                 Explore o nosso menu<span></span>
               </a>
             </div>
