@@ -72,14 +72,13 @@ O botão «Reservar uma mesa» abre o formulário de reservas da aplicação Nex
 janela por cima do site (com Ctrl/Cmd-clique, ou sem JavaScript, abre a página de
 reservas). As reservas aparecem logo no painel do restaurante.
 
-- `VITE_BOOKING_SLUG` (em `.env`) identifica o Bean na aplicação: `bean-b58a5c`.
-- `VITE_BOOKING_APP_URL` é o endereço da aplicação. Em `npm run dev` vem de
-  `.env.development` (`http://localhost:3000`). No site publicado vem da variável
-  `BOOKING_APP_URL` do repositório (GitHub → Settings → Secrets and variables →
-  Actions → Variables).
-- Sem endereço, o botão não aparece, para o site nunca ligar a um endereço que não
-  funciona. Depois de publicar a aplicação, defina a variável e volte a correr a
-  publicação: o botão aparece sozinho.
+- `VITE_BOOKING_SLUG` in `.env` identifies Bean: `bean-coffeeshop-5a049e`.
+- `VITE_BOOKING_APP_URL` in `.env` uses `https://reservas.nexzoagency.co`
+  for production builds, including GitHub Pages. No repository variable is required.
+- `.env.development` overrides the address with `http://localhost:3000` for local
+  development. Use `.env.development.local` with the public address if you want
+  to preview real bookings locally.
+- Without an app address or restaurant slug, the reservation button is hidden.
 
 As cores e os cantos da janela vêm do painel do restaurante («Ligar ao site»).
 
