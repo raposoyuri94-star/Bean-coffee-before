@@ -40,5 +40,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: my-react-app/dist
+          name: github-pages-${{ github.run_attempt }}
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
