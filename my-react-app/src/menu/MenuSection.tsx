@@ -1,4 +1,5 @@
-import { menuCategories, orderCatalog } from '../data/menu'
+import type { MenuCategory } from '../data/menu'
+import type { OrderProduct } from '../order'
 import { formatMoney } from '../order'
 import type { MenuProduct, OrderQuantities } from '../order'
 import QuantityControl from '../QuantityControl'
@@ -7,9 +8,11 @@ import './MenuSection.css'
 
 function MenuItems({
   items,
+  catalog,
   quantities,
   onQuantityChange,
 }: {
+  catalog: ReadonlyMap<string, OrderProduct>
   items: MenuProduct[]
   quantities: OrderQuantities
   onQuantityChange: (id: string, quantity: number) => void
@@ -29,7 +32,7 @@ function MenuItems({
               <div className="menu-item-order">
                 <strong>{formatMoney(item.price)}</strong>
                 <QuantityControl
-                  name={orderCatalog.get(id)?.orderName ?? item.name}
+                  name={catalog.get(id)?.orderName ?? item.name}
                   quantity={quantities[id] ?? 0}
                   onChange={(quantity) => onQuantityChange(id, quantity)}
                 />
@@ -45,11 +48,15 @@ function MenuItems({
 }
 
 export default function MenuSection({
+  categories: menuCategories,
+  catalog,
   quantities,
   onQuantityChange,
   count,
   onStartOrder,
 }: {
+  categories: MenuCategory[]
+  catalog: ReadonlyMap<string, OrderProduct>
   quantities: OrderQuantities
   onQuantityChange: (id: string, quantity: number) => void
   count: number
@@ -118,6 +125,7 @@ export default function MenuSection({
                     {group.name}
                   </h4>
                   <MenuItems
+                    catalog={catalog}
                     items={group.items}
                     quantities={quantities}
                     onQuantityChange={onQuantityChange}
@@ -126,6 +134,7 @@ export default function MenuSection({
               ))
             ) : (
               <MenuItems
+                    catalog={catalog}
                 items={category.items ?? []}
                 quantities={quantities}
                 onQuantityChange={onQuantityChange}

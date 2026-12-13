@@ -1,6 +1,7 @@
 import { test as base, expect } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
 import { loadEnv } from 'vite'
+import { mockMenu } from './menu-fixture'
 import { formatMoney, ORDER_STORAGE_KEY } from '../../src/order'
 
 const phone = loadEnv('production', process.cwd(), 'VITE_').VITE_WHATSAPP_NUMBER?.replace(/\D/g, '')
@@ -9,6 +10,7 @@ const test = base.extend({
   page: async ({ page }, runTest) => {
     // The map is external; these checks exercise our own interface without loading it.
     await page.route('https://maps.google.com/**', (route) => route.fulfill({ body: '' }))
+    await mockMenu(page)
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await runTest(page)

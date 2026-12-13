@@ -3,7 +3,7 @@ import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import OrderDialog from './OrderDialog'
 import MenuSection from './menu/MenuSection'
-import { orderCatalog } from './data/menu'
+import { usePublishedMenu } from './usePublishedMenu'
 import { formatMoney } from './order'
 import { useOrderCart } from './useOrderCart'
 import { useInitialHashScroll } from './useInitialHashScroll'
@@ -17,7 +17,8 @@ const orderPhone = import.meta.env.VITE_WHATSAPP_NUMBER ?? ''
 export default function BeanPage() {
   const [open, setOpen] = useState(false)
   const [orderOpen, setOrderOpen] = useState(false)
-  const order = useOrderCart(orderCatalog)
+  const publishedMenu = usePublishedMenu()
+  const order = useOrderCart(publishedMenu.catalog, !publishedMenu.loading && !publishedMenu.failed)
   useInitialHashScroll()
   useBookingWidget()
 
@@ -115,7 +116,12 @@ export default function BeanPage() {
             </article>
           </div>
         </section>
+        {publishedMenu.loading && <p className="menu-load-status" role="status">A carregar o menu...</p>}
+        {publishedMenu.failed && <p className="menu-load-status" role="status">O menu está temporariamente indisponível. Tente actualizar a página.</p>}
         <MenuSection
+          key={publishedMenu.version}
+          categories={publishedMenu.categories}
+          catalog={publishedMenu.catalog}
           quantities={order.quantities}
           onQuantityChange={order.setQuantity}
           count={order.count}

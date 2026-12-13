@@ -2,8 +2,10 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { test, expect } from '@playwright/test'
 import { loadEnv } from 'vite'
+import { mockMenu } from './menu-fixture'
 
 test.beforeEach(async ({ page }) => {
+  await mockMenu(page)
   await page.route('https://maps.google.com/**', (route) => route.fulfill({ body: '' }))
 })
 

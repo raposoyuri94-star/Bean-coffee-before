@@ -336,3 +336,5 @@
     margin-top: 32px;
   }
 }
+
+.menu-load-status { padding: 28px; text-align: center; background: var(--green); color: var(--paper); }

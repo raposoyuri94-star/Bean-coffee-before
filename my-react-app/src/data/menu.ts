@@ -3,7 +3,7 @@ import type { MenuProduct } from '../order.ts'
 
 // Prices are numbers in MT. Keep each id unchanged when editing a dish.
 type MenuGroup = { name: string; items: MenuProduct[] }
-type MenuCategory = { id: string; name: string; items?: MenuProduct[]; groups?: MenuGroup[] }
+export type MenuCategory = { id: string; name: string; items?: MenuProduct[]; groups?: MenuGroup[] }
 
 export const menuCategories: MenuCategory[] = [
   {
