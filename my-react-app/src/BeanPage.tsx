@@ -66,7 +66,7 @@ export default function BeanPage() {
             </p>
             <div className="hero-actions">
               {booking && (
-                <a id="reserve-table" className="button button-light" href={booking.page} data-nexzo-booking={booking.popup}>
+                <a id="reserve-table" className="button button-gold" href={booking.page} data-nexzo-booking={booking.popup}>
                   Reservar uma mesa
                 </a>
               )}
