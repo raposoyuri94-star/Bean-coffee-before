@@ -1,4 +1,5 @@
 # Optional presentation exports and review artifacts.
+my-react-app/.env.server.local
 /presentations/*/Bean-Maputo-Apresentacao.html
 /presentations/*/previews/
 /presentations/*/validation-report.json

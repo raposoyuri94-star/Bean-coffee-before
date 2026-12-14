@@ -82,6 +82,41 @@ reservas). As reservas aparecem logo no painel do restaurante.
 
 As cores e os cantos da janela vêm do painel do restaurante («Ligar ao site»).
 
+## Chatbot de IA do website
+
+O botão «Fale com o Bean» aparece na página inicial e na galeria. O assistente
+usa o menu real (`src/data/menu.ts`) e informações públicas do Bean. Mantém a
+conversa apenas em memória na aba e não cria reservas, consulta disponibilidade,
+recebe pagamentos ou acede a dados privados. Os links do chat abrem o menu e,
+quando configurada, a aplicação de reservas.
+
+Para executar localmente (Node 22.18 ou superior):
+
+1. Copie `.env.server.example` para `.env.server.local`.
+2. Defina `OPENAI_API_KEY` nesse ficheiro, apenas no servidor. Nunca use um prefixo
+   `VITE_` para uma chave secreta. `OPENAI_MODEL` permite escolher o modelo.
+3. Execute `npm run dev:chat` numa consola e `npm run dev` noutra.
+
+O Vite encaminha `/api/website-chat` para a porta 3001. Sem chave, a interface
+mostra que o assistente está indisponível; não simula respostas de IA.
+As mensagens são enviadas à OpenAI, com `store: false`; a aplicação não mantém
+histórico no disco. [Documentação da Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
+
+GitHub Pages aloja apenas o website. Publique `server/chat.mjs` e os módulos de
+menu que importa num serviço Node, execute o comando `npm run dev:chat`, e defina
+`CHAT_HOST=0.0.0.0`, `CHAT_PORT` conforme o alojamento, `OPENAI_API_KEY` e
+`CHAT_ALLOWED_ORIGINS` com a origem exata do website (sem caminho). Configure a
+variável de repositório `CHAT_API_URL` com o URL HTTPS completo do endpoint,
+por exemplo `https://chat.exemplo.com/api/website-chat`, e volte a publicar.
+`VITE_CHAT_API_URL` também permite configurar o endpoint noutros builds.
+
+O servidor valida mensagens, limita tamanhos e chamadas, e usa um timeout.
+O limite por IP é em memória, por processo; atrás de um proxy, os visitantes
+partilham o limite do proxy. Para produção com mais tráfego, configure limites
+no gateway antes de aumentar instâncias. CORS restringe navegadores, mas não
+autentica clientes. Os testes usam respostas simuladas e não gastam créditos:
+`npm run test:chat` e `npx playwright test tests/browser/chat.spec.ts`.
+
 ## Verificação e publicação
 
 Instale os navegadores de teste uma vez:
