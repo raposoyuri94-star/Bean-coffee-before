@@ -26,9 +26,11 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - run: npm run test:chat
       - run: npm run build
         env:
           GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
+          VITE_CHAT_API_URL: ${{ vars.CHAT_API_URL }}
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
         env:
