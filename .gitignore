@@ -5,3 +5,4 @@ my-react-app/.env.server.local
 /presentations/*/validation-report.json
 /presentations/*/capture-report.json
 /presentations/*/preview-contact-sheet.jpg
+my-react-app/server/data/

@@ -20,9 +20,6 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5174,
     strictPort: true,
-    proxy: {
-      '/api/website-chat': 'http://127.0.0.1:3001',
-    },
   },
   base: process.env.GITHUB_PAGES_BASE || '/',
 })

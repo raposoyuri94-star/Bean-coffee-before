@@ -5,13 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:chat": "node --experimental-strip-types --env-file-if-exists=.env.server.local server/chat.mjs",
-    "test:chat": "node --experimental-strip-types --test tests/chat.test.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test tests/order.test.ts",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm test && npm run test:chat && npm run build && npm run test:e2e",
+    "check": "npm run lint && npm test && npm run build && npm run test:e2e",
     "preview": "vite preview"
   },
   "dependencies": {
